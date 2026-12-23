@@ -2,6 +2,7 @@ import type { EnvInject, EnvOptions, EnvValue } from './interfaces/index.js';
 
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
+import { resolve } from 'node:path';
 
 export class Env<O extends EnvOptions> {
     #injected: Required<EnvInject>;
@@ -73,7 +74,10 @@ export class Env<O extends EnvOptions> {
         const descriptor = this.#options.variables[name];
         const rawValue = this.#getRawValue(descriptor.rawName);
         if (descriptor.required && typeof rawValue !== 'string') {
-            throw new Error(`The environment variable "${descriptor.rawName}" is required, but isn't set`);
+            throw new Error(
+                `The environment variable "${descriptor.rawName}" is required, but isn't set. ` +
+                `Create the environment variable, or define it in the file "${resolve(this.#path)}"`
+            );
         }
 
         if (!descriptor.callback) {

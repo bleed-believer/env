@@ -3,7 +3,7 @@ import type { EnvRequiredVariable, EnvVariables, EnvOptions } from './interfaces
 import { describe, it, before, after } from 'node:test';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import { EnvFake } from './env.fake.js';
 import { Env } from './env.js';
@@ -200,7 +200,23 @@ describe('Env class', () => {
             }, fake);
 
             t.assert.throws(() => env.get('secret'), {
-                message: `The environment variable "APP_SECRET" is required, but isn't set`
+                message:
+                    `The environment variable "APP_SECRET" is required, but isn't set. ` +
+                    `Create the environment variable, or define it in the file "${resolve(ENV_PATH)}"`
+            });
+        });
+
+        it('Show the absolute path of the file when the given path is relative', (t: it.TestContext) => {
+            const env = new Env('.env', {
+                variables: {
+                    secret: { rawName: 'APP_SECRET', required: true }
+                }
+            }, new EnvFake({}));
+
+            t.assert.throws(() => env.get('secret'), {
+                message:
+                    `The environment variable "APP_SECRET" is required, but isn't set. ` +
+                    `Create the environment variable, or define it in the file "${join(process.cwd(), '.env')}"`
             });
         });
 
@@ -324,7 +340,9 @@ describe('Env class', () => {
 
             t.assert.strictEqual(env.get('str'), undefined);
             t.assert.throws(() => env.get('ctor'), {
-                message: `The environment variable "constructor" is required, but isn't set`
+                message:
+                    `The environment variable "constructor" is required, but isn't set. ` +
+                    `Create the environment variable, or define it in the file "${resolve(ENV_PATH)}"`
             });
         });
 

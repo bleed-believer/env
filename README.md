@@ -120,7 +120,7 @@ Every error is thrown by `get`, when the variable is read:
 | Situation                                        | Message                                                               |
 | ------------------------------------------------ | --------------------------------------------------------------------- |
 | The name isn't declared in `variables`           | `The variable "port" isn't declared in the "variables" option`        |
-| A required variable is missing in both sources   | `The environment variable "APP_PORT" is required, but isn't set`      |
+| A required variable is missing in both sources   | `The environment variable "APP_PORT" is required, but isn't set. Create the environment variable, or define it in the file "/path/to/app/.env"` |
 | A callback throws                                | `The callback of the variable "port" failed to process "APP_PORT"`   |
 | The file exists but can't be read                | The original file system error (`EACCES`, `EISDIR`…)                  |
 

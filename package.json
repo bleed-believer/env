@@ -39,12 +39,11 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node --run build:cls && node --run build:mts",
+    "test": "bleed test \"src/**/*.test.ts\"",
+    "check": "tsc --noEmit --project ./tsconfig.json",
+    "build": "node --run build:cls && node --run check && node --run build:mjs",
     "build:cls": "rm -rf ./dist",
-    "build:mts": "bleed build ./tsconfig.build.json",
-    "test": "node --run test:dts && node --run test:mts",
-    "test:dts": "tsc --noEmit --project ./tsconfig.json",
-    "test:mts": "bleed test \"src/**/*.test.ts\"",
+    "build:mjs": "bleed build ./tsconfig.build.json",
     "prepublishOnly": "node --run test && node --run build"
   },
   "devDependencies": {

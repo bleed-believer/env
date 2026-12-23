@@ -1,6 +1,6 @@
 {
   "name": "@bleed-believer/env",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Typed access to environment variables, with a .env file as a fallback for process.env.",
   "type": "module",
   "license": "MIT",

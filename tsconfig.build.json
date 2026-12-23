@@ -9,7 +9,6 @@
     ],
     "compilerOptions": {
         "sourceMap": false,
-        "declaration": true,
         "emitDeclarationOnly": true
     }
 }

@@ -42,7 +42,9 @@
     "build": "node --run build:cls && node --run build:mts",
     "build:cls": "rm -rf ./dist",
     "build:mts": "bleed build ./tsconfig.build.json",
-    "test": "bleed test \"src/**/*.test.ts\"",
+    "test": "node --run test:dts && node --run test:mts",
+    "test:dts": "tsc --noEmit --project ./tsconfig.json",
+    "test:mts": "bleed test \"src/**/*.test.ts\"",
     "prepublishOnly": "node --run test && node --run build"
   },
   "devDependencies": {

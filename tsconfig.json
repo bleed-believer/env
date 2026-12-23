@@ -6,6 +6,7 @@
 
         "strict": true,
         "sourceMap": true,
+        "isolatedDeclarations": true,
         "verbatimModuleSyntax": true,
 
         "types": [ "node" ],

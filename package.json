@@ -39,18 +39,18 @@
     "access": "public"
   },
   "scripts": {
+    "build": "node --run build:cls && node --run build:mts",
     "build:cls": "rm -rf ./dist",
-    "build:mts": "bleed build --config ./tsconfig.build.json",
-    "build:dts": "node ./node_modules/typescript/bin/tsc --project ./tsconfig.build.json",
-    "build": "node --run build:cls && node --run build:mts && node --run build:dts",
-    "test:dts": "node ./node_modules/typescript/bin/tsc --noEmit --project ./tsconfig.json",
-    "test:mts": "node --import @bleed-believer/cli --test --",
-    "test": "node --run test:dts && node --run test:mts",
+    "build:mts": "bleed build ./tsconfig.build.json",
+    "test": "bleed test \"src/**/*.test.ts\"",
     "prepublishOnly": "node --run test && node --run build"
   },
   "devDependencies": {
-    "@bleed-believer/cli": "^1.0.0",
-    "@types/node": "^26.0.0",
-    "typescript": "^7.0.0"
+    "@bleed-believer/cli": "^2.1.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "@swc/core@1.16.32": true
   }
 }
